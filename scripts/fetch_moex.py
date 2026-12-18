@@ -1,7 +1,15 @@
 """Выгрузка панелей MOEX (акции TQBR, облигации TQCB) через ISS API.
 
-Запускается там, где резолвится iss.moex.com (VPS). Результат:
-  shares.csv, bonds.csv, shares_ref.csv, bonds_ref.csv
+Запуск:
+  python scripts/fetch_moex.py [OUT_DIR] [only]
+
+  OUT_DIR — куда писать CSV (по умолчанию data/raw);
+  only    — выгрузить только одну часть: shares | bonds | splits.
+
+Результат: shares.csv, bonds.csv, shares_ref.csv, bonds_ref.csv, splits.csv
+(таблица сплитов/консолидаций ISS — нужна build_features.py для пересчёта цен).
+Нужен доступ к iss.moex.com; данные Московской биржи, см. раздел README
+«Условия использования данных».
 """
 
 import concurrent.futures as cf
@@ -103,10 +111,24 @@ def dump(name, rows):
     print(f"{name}: {len(rows)} строк, {len(keys)} колонок")
 
 
+def splits():
+    """Официальная таблица сплитов и консолидаций (все бумаги фондового рынка)."""
+    rows, start = [], 0
+    while True:
+        url = f"{BASE}/statistics/engines/stock/splits.json?iss.meta=off&start={start}"
+        chunk = block(get(url), "splits")
+        rows += chunk
+        if len(chunk) < 100:
+            return rows
+        start += len(chunk)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
 
     only = sys.argv[2] if len(sys.argv) > 2 else None
+    if only in (None, "splits"):
+        dump("splits.csv", splits())
     boards = [("shares", "TQBR"), ("bonds", "TQCB")]
     for market, board in boards:
         if only and only != market:

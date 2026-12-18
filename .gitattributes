@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.ipynb text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.jsonl text eol=lf
+*.pem text eol=lf
+*.npz binary
+*.png binary

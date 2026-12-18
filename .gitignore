@@ -2,5 +2,6 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+# сырые выгрузки ISS (~19 МБ) не храню: их даёт scripts/fetch_moex.py
 data/raw/
-results/
+# results/ НЕ игнорируется: results.jsonl и predictions/ нужны ЛР-6 сразу после клонирования

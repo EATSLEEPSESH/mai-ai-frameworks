@@ -1,8 +1,10 @@
-numpy>=2.0
-pandas>=2.2
-scikit-learn>=1.5
-matplotlib>=3.9
-jupyter>=1.0
-nbformat>=5.10
-nbconvert>=7.16
-ipykernel>=6.30
+# Python 3.12; версии закреплены — с ними получены числа в ноутбуках
+numpy==2.3.5
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.7.2
+matplotlib==3.10.7
+jupyter==1.1.1
+nbformat==5.11.1
+nbconvert==7.18.0
+ipykernel==7.4.0
