@@ -304,5 +304,6 @@ EDA и ЛР-6 — меньше минуты. Ноутбуки находят к�
 | `src/metrics.py` | accuracy, precision, recall, F1, balanced accuracy, ROC-AUC (через ранги), ROC-кривая, log-loss, RMSE, MAE, R², skill |
 | `src/prep.py` | StandardScaler, RobustScaler, Winsorizer, хронологическое разбиение |
 
-`tests/test_impl.py` сравнивает каждую реализацию со sklearn на реальных данных. Запуск:
+`tests/test_impl.py` сравнивает каждую реализацию со sklearn на синтетических данных
+(`make_classification`, `make_regression`). Запуск:
 `python tests/test_impl.py`.
